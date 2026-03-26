@@ -1,0 +1,62 @@
+{
+  "skill_name": "accessibility-remediation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Please audit this PowerPoint file for accessibility compliance under Title II of the ADA: C:\\Users\\jlxle\\Downloads\\Accessibility Basics- COB .pptx",
+      "expected_output": "Runs audit_pptx.py on the file, produces an audit report identifying: any images missing alt text, any tables missing header rows (auto-fixed), any link text issues. Generates _accessible.pptx and _audit_report.md.",
+      "files": ["C:\\Users\\jlxle\\Downloads\\Accessibility Basics- COB .pptx"],
+      "expectations": [
+        "Runs scripts/audit_pptx.py",
+        "Produces an _accessible.pptx output file",
+        "Produces an _audit_report.md",
+        "Reports images missing alt text if any",
+        "Mentions WCAG 2.1 Level AA",
+        "Includes manual check reminders for color contrast and reading order"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need to make my course Word document accessible for Title II compliance. Can you check it? File: syllabus.docx",
+      "expected_output": "Runs audit_docx.py, checks heading hierarchy, images, tables, links. Produces remediated docx and audit report.",
+      "files": [],
+      "expectations": [
+        "Runs scripts/audit_docx.py",
+        "Checks heading hierarchy (H1/H2/H3 structure)",
+        "Checks tables for header rows",
+        "Checks for images missing alt text",
+        "Checks for generic link text",
+        "Produces audit report with prioritized fix list"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My department uploaded a PDF handout to Brightspace. Does it meet ADA accessibility requirements?",
+      "expected_output": "Runs audit_pdf.py, checks if tagged, checks language, checks for scanned content. Explains that PDFs need to be fixed at source (Word/PPTX) and re-exported with accessibility tags.",
+      "files": [],
+      "expectations": [
+        "Runs scripts/audit_pdf.py",
+        "Checks if PDF is tagged",
+        "Checks document language",
+        "Checks for scanned vs text-based PDF",
+        "Explains fix-at-source approach",
+        "Mentions Adobe Acrobat or re-export from Word/PPTX",
+        "Produces _pdf_audit_report.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Remediate this presentation for accessibility. The images are: slide 3 shows a bar chart comparing enrollment by year, slide 7 shows the university logo.",
+      "expected_output": "Audits the PPTX, generates appropriate alt text for both images (descriptive for the chart, marks logo as decorative or gives brief alt), applies fixes, produces remediated file.",
+      "files": [],
+      "expectations": [
+        "Generates descriptive alt text for the chart (mentions enrollment, bar chart, year comparison)",
+        "Handles logo appropriately (either marks decorative or brief alt like 'University logo')",
+        "Alt text does not start with 'Image of' or 'Picture of'",
+        "Alt text is under 150 characters",
+        "Saves remediated file",
+        "Produces audit report"
+      ]
+    }
+  ]
+}
